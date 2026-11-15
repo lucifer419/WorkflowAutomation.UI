@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f3f6fb;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
+
+.departments-container {
+  padding: 28px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.departments-container h2 {
+  margin: 0 0 24px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.departments-container table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.departments-container thead {
+  background: #f8fafc;
+}
+
+.departments-container th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.departments-container td {
+  padding: 15px 20px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.departments-container tbody tr:hover {
+  background: #f8fafc;
+}
+
+.departments-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .departments-container {
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  .departments-container table {
+    min-width: 450px;
+  }
+}

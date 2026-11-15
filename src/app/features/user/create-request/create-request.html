@@ -1,0 +1,36 @@
+<div class="request-page">
+    <div class="page-heading">
+        <div>
+            <h2>Create Purchase Request</h2>
+            <p>Fill in the details to submit a new purchase request.</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <form #requestForm="ngForm" (ngSubmit)="submitRequest()">
+
+            <!-- Request Details -->
+            <div class="form-section">
+                <h3>Request Details</h3>
+
+                <div class="form-group">
+                    <label for="name">Request Name <span>*</span></label>
+                    <input id="name" type="text" name="name" [(ngModel)]="request.name" placeholder="Enter request name"
+                        required />
+                </div>
+                <div class="form-group">
+                    <label for="description">Description <span>*</span></label>
+                    <textarea id="description" name="description" [(ngModel)]="request.description"
+                        placeholder="Describe your purchase requirement" rows="4" required></textarea>
+                </div>                
+            </div>
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="submit" [disabled]="requestForm.invalid">
+                    Submit Request
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="users-container">
+  <h2>Users</h2>
+
+  <table>
+    <tr>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Role</th>
+    </tr>
+
+    @for (u of users(); track u.email) {
+      <tr>
+        <td>{{ u.firstName }}</td>
+        <td>{{ u.lastName }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.department?.name }}</td>
+        <td>{{ u.role?.name }}</td>
+      </tr>
+    }
+  </table>
+</div>

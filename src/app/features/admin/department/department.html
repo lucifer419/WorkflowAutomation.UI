@@ -1,0 +1,19 @@
+<div class="departments-container">
+  <h2>Departments</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Department Name</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (dept of departments(); track dept.name) {
+        <tr>
+          <td>{{ dept.name }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

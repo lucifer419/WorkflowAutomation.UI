@@ -1,0 +1,22 @@
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <h2>FlowDesk</h2>
+        <nav>
+            <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+            <a routerLink="/admin/purchaserequest" routerLinkActive="active">Purchase Requests</a>
+            <a>Approvals</a>
+            <a>Workflows</a>
+            <a routerLink="/admin/users" routerLinkActive="active">Users</a>
+            <a routerLink="/admin/departments" routerLinkActive="active">Departments</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>FlowDesk</h2>
+            <span>Admin</span>
+        </header>
+
+        <router-outlet></router-outlet>
+    </main>
+</div>

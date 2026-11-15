@@ -1,0 +1,24 @@
+
+<div class="user-layout">
+  <aside class="sidebar">
+    <h2>FlowDesk</h2>
+    <p class="panel-label">USER PANEL</p>
+
+    <nav>
+      <a routerLink="/user/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/user/create-request" routerLinkActive="active">Create Request</a>
+      <a routerLink="/user/my-requests" routerLinkActive="active">My Requests</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h2>User Portal</h2>
+      <span>User</span>
+    </header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

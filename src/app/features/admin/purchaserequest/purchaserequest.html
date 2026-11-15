@@ -1,0 +1,37 @@
+
+<div class="requests-container">
+  <h2>Purchase Requests</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Requested By</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (request of  purchaseResponse(); track request.name) {
+        <tr>
+          <td>{{ request.name }}</td>
+          <td>{{ request.description }}</td>
+          <td>
+            {{ request.isactive ? 'Active' : 'Inactive' }}
+          </td>
+          <td>
+            {{ request.user.firstName }}
+            {{ request.user.lastName }}
+          </td>
+          <td>{{ request.user.email }}</td>
+          <td>{{ request.user.department?.name }}</td>
+          <td>{{ request.user.role?.name }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

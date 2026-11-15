@@ -1,0 +1,38 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  token: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class Auth {
+  private http = inject(HttpClient);
+
+  private apiUrl = 'https://localhost:7295/api/Auth'; //https://localhost:7295/api/Auth
+
+  login(request: LoginRequest): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`,  request
+    ); 
+  } 
+  // observe the response from the backend and handle it accordingly
+  //Observable ek asynchronous data stream represent karta hai, jisse hum API responses, multiple values aur errors handle kar sakte hain.
+  //Task<string> → Login API call hui, token mila, task complete.
+//Observable<string> → Token ek baar de sakta hai, ya kisi stream mein multiple strings alag-alag time par de sakta hai.
+//Observable ki 3 extra capabilities jo humne discuss ki thi:
+//- Multiple emissions — ek source se baar-baar values mil sakti hain.
+//- Operators — map, filter, retry se data transform ya errors par retry kar sakte hain.
+//- Unsubscribe — subscription band kar sakte hain; HTTP request cancellation supported hone par request bhi cancel ho sakti hai.
+//Tere login API ke case mein Task<string> aur Observable<string> ka practical result similar hai.
+//  Observable ka extra benefit har normal API call mein zaroori nahi hota.
+
+
+}
