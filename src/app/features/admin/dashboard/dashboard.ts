@@ -1,31 +1,34 @@
-import { Component } from '@angular/core';
-import { DepartmentService } from '../../../shared/services/department';
-import { UserService } from '../../../shared/services/user';
-import { inject } from '@angular/core';
-import { OnInit } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Department, User } from '../../../shared/models/user.model';
+import { PurchaseRequestService } from '../../../shared/services/purchaserequest';
+import { PurchaseRequestModel } from '../../../shared/models/purchaserequest.model';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
 export class Dashboard implements OnInit {
-  private departmentService = inject(DepartmentService);
-  private userService = inject(UserService);
+  private purchaseRequestService = inject(PurchaseRequestService);
 
-  departments: Department[] = [];
-  users: User[] = [];
+  requests = signal<PurchaseRequestModel[]>([]);
+  total = computed(() => this.requests().length);
+  pending = computed(() => this.requests().filter(r => r.status === 'Pending').length);
+  approved = computed(() => this.requests().filter(r => r.status === 'Approved').length);
+  rejected = computed(() => this.requests().filter(r => r.status === 'Rejected').length);
+  // latest 5 requests, newest first
+  recent = computed(() =>
+    [...this.requests()]
+      .sort((a, b) => (b.createdDate ?? '').localeCompare(a.createdDate ?? ''))
+      .slice(0, 5)
+  );
 
   ngOnInit() {
-    this.departmentService.getAll().subscribe(data => {
-      this.departments = data;
-    });
-
-    this.userService.getAll().subscribe(data => {
-      this.users = data;
+    this.purchaseRequestService.getAll().subscribe({
+      next: data => this.requests.set(data),
+      error: err => console.error(err),
     });
   }
 }

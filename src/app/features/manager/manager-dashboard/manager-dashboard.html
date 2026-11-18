@@ -1,0 +1,63 @@
+<div class="dashboard-page">
+  <h1>Welcome Back!</h1>
+  <p class="subtitle">Review and act on your team's purchase requests.</p>
+
+  <div class="stats-container">
+    <div class="stat-card">
+      <h3>Pending</h3>
+      <p>{{ pending().length }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Approved</h3>
+      <p>{{ approved() }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Rejected</h3>
+      <p>{{ rejected() }}</p>
+    </div>
+  </div>
+
+  <div class="recent-section">
+    <div class="section-header">
+      <h2>Pending Approvals</h2>
+    </div>
+
+    @if (error()) {
+      <p class="action-error">{{ error() }}</p>
+    }
+
+    @if (pending().length === 0) {
+      <p class="empty">No pending requests.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Requested By</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (request of pending(); track request.id) {
+            <tr>
+              <td>{{ request.user?.firstName }} {{ request.user?.lastName }}</td>
+              <td>{{ request.name }}</td>
+              <td>{{ request.description }}</td>
+              <td>
+                @if (rejectingId() === request.id) {
+                  <input class="remarks" [(ngModel)]="remarks" placeholder="Remarks (optional)" />
+                  <button class="act-btn reject" (click)="confirmReject(request)">Confirm</button>
+                  <button class="act-btn" (click)="rejectingId.set(null)">Cancel</button>
+                } @else {
+                  <button class="act-btn approve" (click)="approve(request)">Approve</button>
+                  <button class="act-btn reject" (click)="startReject(request)">Reject</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

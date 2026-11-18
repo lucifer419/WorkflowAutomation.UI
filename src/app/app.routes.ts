@@ -38,6 +38,10 @@ import { UserLayout } from './features/user/user-layout/user-layout';
 import { UserDashboard } from './features/user/user-dashboard/user-dashboard';
 import { CreateRequest } from './features/user/create-request/create-request';
 import { MyRequests } from './features/user/my-requests/my-requests';
+import { ManagerLayout } from './features/manager/manager-layout/manager-layout';
+import { ManagerDashboard } from './features/manager/manager-dashboard/manager-dashboard';
+import { ManagerTeam } from './features/manager/manager-team/manager-team';
+import { roleGuard } from './core/guards/role-guard';
 
 export const routes: Routes = [
   {
@@ -54,6 +58,8 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: Layout,
+    canActivate: [roleGuard],
+    data: { roles: ['Admin'] },
     children: [
       { path: 'dashboard', component: Dashboard },
       { path: 'users', component: Users },
@@ -67,8 +73,25 @@ export const routes: Routes = [
   {
     path: 'user',
     component: UserLayout,
+    canActivate: [roleGuard],
+    data: { denyRoles: ['Admin', 'Manager'] },
     children: [
       { path: 'dashboard', component: UserDashboard },
+      { path: 'create-request', component: CreateRequest },
+      { path: 'my-requests', component: MyRequests },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
+    ]
+  },
+
+  // Manager Panel
+  {
+    path: 'manager',
+    component: ManagerLayout,
+    canActivate: [roleGuard],
+    data: { roles: ['Manager'] },
+    children: [
+      { path: 'dashboard', component: ManagerDashboard },
+      { path: 'team', component: ManagerTeam },
       { path: 'create-request', component: CreateRequest },
       { path: 'my-requests', component: MyRequests },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }

@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
+import { Auth } from '../../../core/auth';
 
 @Component({
   selector: 'app-layout',
@@ -7,4 +8,11 @@ import { RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
   templateUrl: './layout.html',
   styleUrl: './layout.css',
 })
-export class Layout {}
+export class Layout {
+  private auth = inject(Auth);
+  private router = inject(Router);
+
+  logout() {
+    this.auth.logout().subscribe(() => this.router.navigate(['/login']));
+  }
+}

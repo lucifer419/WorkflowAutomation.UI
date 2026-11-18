@@ -25,7 +25,8 @@ export class Login {
     this.auth.login(this.loginForm.getRawValue()).subscribe({
       next: (response) => {
         localStorage.setItem('token', response.token);
-        this.router.navigate(['/admin/dashboard']);
+        // role ke hisab se redirect
+        this.router.navigate([this.auth.homeRoute()]);
         console.log('Login successful');
         console.log(response);
       },

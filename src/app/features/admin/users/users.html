@@ -1,5 +1,62 @@
 <div class="users-container">
-  <h2>Users</h2>
+  <div class="users-header">
+    <h2>Users</h2>
+    <button class="btn primary" (click)="openAdd()">+ Add User</button>
+  </div>
+
+  @if (showForm()) {
+    <form class="user-form" (ngSubmit)="save()">
+      <h3>{{ editingId() === null ? 'Add User' : 'Edit User' }}</h3>
+
+      <input name="firstName" [(ngModel)]="form.firstName" placeholder="First Name" required />
+      <input name="lastName" [(ngModel)]="form.lastName" placeholder="Last Name" required />
+      <input name="email" type="email" [(ngModel)]="form.email" placeholder="Email" required />
+      <input
+        name="password"
+        type="password"
+        [(ngModel)]="form.password"
+        [placeholder]="editingId() === null ? 'Password' : 'New Password (optional)'"
+        [required]="editingId() === null"
+      />
+
+      <select name="deptId" [(ngModel)]="form.deptId" [disabled]="form.managerId !== 0" required>
+        <option [ngValue]="0" disabled>Select Department</option>
+        @for (d of departments(); track d.id) {
+          <option [ngValue]="d.id">{{ d.name }}</option>
+        }
+      </select>
+
+      <select name="roleId" [(ngModel)]="form.roleId" required>
+        <option [ngValue]="0" disabled>Select Role</option>
+        @for (r of roles(); track r.id) {
+          <option [ngValue]="r.id">{{ r.name }}</option>
+        }
+      </select>
+
+      <select name="managerId" [(ngModel)]="form.managerId" (ngModelChange)="onManagerChange()">
+        <option [ngValue]="0">No Manager</option>
+        @for (m of users(); track m.id) {
+          @if (m.id !== editingId() && m.role.name === 'Manager') {
+            <option [ngValue]="m.id">{{ m.firstName }} {{ m.lastName }}</option>
+          }
+        }
+      </select>
+
+      @if (form.managerId !== 0) {
+        <p class="form-hint">Department is set automatically from the selected manager.</p>
+      }
+
+      @if (error()) {
+        <p class="form-error">{{ error() }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="btn primary">Save</button>
+        <button type="button" class="btn" (click)="clear()">Clear</button>
+        <button type="button" class="btn" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  }
 
   <table>
     <tr>
@@ -8,6 +65,7 @@
       <th>Email</th>
       <th>Department</th>
       <th>Role</th>
+      <th>Actions</th>
     </tr>
 
     @for (u of users(); track u.email) {
@@ -17,6 +75,10 @@
         <td>{{ u.email }}</td>
         <td>{{ u.department?.name }}</td>
         <td>{{ u.role?.name }}</td>
+        <td>
+          <button class="btn" (click)="openEdit(u)">Edit</button>
+          <button class="btn danger" (click)="remove(u)">Delete</button>
+        </td>
       </tr>
     }
   </table>

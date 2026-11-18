@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { catchError, tap } from 'rxjs/operators';
 
 export interface LoginRequest {
   email: string;
@@ -22,7 +23,54 @@ export class Auth {
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`,  request
     ); 
-  } 
+  }
+
+  // JWT ka payload (middle part) decode karke role nikalta hai
+  getRole(): string | null {
+    const token = localStorage.getItem('token');
+    if (!token) return null;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return payload['role']
+        ?? payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']
+        ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  // JWT se logged-in user ki id (NameIdentifier claim)
+  getUserId(): number | null {
+    const token = localStorage.getItem('token');
+    if (!token) return null;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      const id = payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] ?? payload['nameid'] ?? payload['sub'];
+      return id ? Number(id) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // role ke hisab se home route
+  homeRoute(): string {
+    const role = this.getRole()?.toLowerCase();
+    if (role === 'admin') return '/admin/dashboard';
+    if (role === 'manager') return '/manager/dashboard';
+    return '/user/dashboard';
+  }
+
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
+  }
+
+  // backend par token revoke karta hai; API fail ho tab bhi local token hata deta hai
+  logout() {
+    return this.http.post(`${this.apiUrl}/logout`, {}).pipe(
+      catchError(() => of(null)),
+      tap(() => localStorage.removeItem('token'))
+    );
+  }
   // observe the response from the backend and handle it accordingly
   //Observable ek asynchronous data stream represent karta hai, jisse hum API responses, multiple values aur errors handle kar sakte hain.
   //Task<string> → Login API call hui, token mila, task complete.

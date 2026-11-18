@@ -79,3 +79,18 @@
     padding: 16px;
   }
 }
+
+.logout-btn {
+  margin-left: 16px;
+  padding: 6px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #dc2626;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.topbar span {
+  margin-left: auto;
+}

@@ -1,1 +1,39 @@
-<p>my-requests works!</p>
+<div class="requests-page">
+  <div class="page-heading">
+    <h2>My Requests</h2>
+    <p>Track the purchase requests you have submitted.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="message">Loading requests...</p>
+  } @else if (error()) {
+    <p class="message error">{{ error() }}</p>
+  } @else if (requests().length === 0) {
+    <p class="message">No requests found.</p>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (request of requests(); track $index) {
+            <tr>
+              <td>{{ request.name }}</td>
+              <td>{{ request.description }}</td>
+              <td>
+                <span class="status" [class.active]="request.isactive" [class.inactive]="!request.isactive">
+                  {{ request.isactive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

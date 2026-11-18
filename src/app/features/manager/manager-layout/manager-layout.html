@@ -1,0 +1,25 @@
+<div class="user-layout">
+  <aside class="sidebar">
+    <h2>FlowDesk</h2>
+    <p class="panel-label">MANAGER PANEL</p>
+
+    <nav>
+      <a routerLink="/manager/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/manager/team" routerLinkActive="active">My Team</a>
+      <a routerLink="/manager/create-request" routerLinkActive="active">Create Request</a>
+      <a routerLink="/manager/my-requests" routerLinkActive="active">My Requests</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h2>Manager Portal</h2>
+      <span>Manager</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

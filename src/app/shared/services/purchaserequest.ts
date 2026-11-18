@@ -15,6 +15,12 @@ export class PurchaseRequestService {
   createRequest(request: CreateRequestModel) {
     return this.http.post<{id : number}>(this.apiUrl + '/create-request', request);
   }
+  approve(id: number, remarks?: string) {
+    return this.http.put<PurchaseRequestModel>(`${this.apiUrl}/approve/${id}`, { remarks });
+  }
+  reject(id: number, remarks?: string) {
+    return this.http.put<PurchaseRequestModel>(`${this.apiUrl}/reject/${id}`, { remarks });
+  }
 }
 
  
