@@ -1,19 +1,55 @@
 <div class="departments-container">
-  <h2>Departments</h2>
+  <div class="departments-header">
+    <h2>Departments</h2>
+    <button class="btn primary" (click)="openAdd()">+ Add Department</button>
+  </div>
+
+  @if (showForm()) {
+    <form class="dept-form" (ngSubmit)="save()">
+      <h3>{{ editingId() === null ? 'Add Department' : 'Edit Department' }}</h3>
+      <input name="name" [(ngModel)]="name" placeholder="Department Name" maxlength="100" required />
+
+      @if (error()) {
+        <p class="form-error">{{ error() }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="btn primary">Save</button>
+        <button type="button" class="btn" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  }
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search departments" [(ngModel)]="searchText" (keyup.enter)="applySearch()" />
+    <button class="btn primary" (click)="applySearch()">Search</button>
+    <button class="btn" (click)="clearSearch()">Clear</button>
+  </div>
 
   <table>
     <thead>
       <tr>
         <th>Department Name</th>
+        <th>Users</th>
+        <th>Actions</th>
       </tr>
     </thead>
 
     <tbody>
-      @for (dept of departments(); track dept.name) {
+      @for (dept of departments(); track dept.id) {
         <tr>
           <td>{{ dept.name }}</td>
+          <td>{{ dept.userCount }}</td>
+          <td>
+            <button class="btn" (click)="openEdit(dept)">Edit</button>
+            <button class="btn danger" (click)="remove(dept)">Delete</button>
+          </td>
         </tr>
+      } @empty {
+        <tr><td colspan="3">No departments found.</td></tr>
       }
     </tbody>
   </table>
+
+  <app-pagination [page]="page()" [totalPages]="totalPages()" [totalCount]="totalCount()" (pageChange)="goToPage($event)" />
 </div>

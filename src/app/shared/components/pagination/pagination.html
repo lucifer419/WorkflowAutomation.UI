@@ -1,0 +1,7 @@
+@if (totalPages() > 0) {
+  <div class="pagination">
+    <button (click)="pageChange.emit(page() - 1)" [disabled]="page() <= 1">Prev</button>
+    <span>Page {{ page() }} of {{ totalPages() }} ({{ totalCount() }} total)</span>
+    <button (click)="pageChange.emit(page() + 1)" [disabled]="page() >= totalPages()">Next</button>
+  </div>
+}

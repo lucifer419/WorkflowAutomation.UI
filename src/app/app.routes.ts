@@ -41,6 +41,8 @@ import { MyRequests } from './features/user/my-requests/my-requests';
 import { ManagerLayout } from './features/manager/manager-layout/manager-layout';
 import { ManagerDashboard } from './features/manager/manager-dashboard/manager-dashboard';
 import { ManagerTeam } from './features/manager/manager-team/manager-team';
+import { AuditLog } from './features/admin/audit-log/audit-log';
+import { RequestDetails } from './features/request-details/request-details';
 import { roleGuard } from './core/guards/role-guard';
 
 export const routes: Routes = [
@@ -65,6 +67,8 @@ export const routes: Routes = [
       { path: 'users', component: Users },
       { path: 'departments', component: Departments },
       { path: 'purchaserequest', component: Purchaserequest },
+      { path: 'audit-log', component: AuditLog },
+      { path: 'request/:id', component: RequestDetails },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
@@ -79,6 +83,7 @@ export const routes: Routes = [
       { path: 'dashboard', component: UserDashboard },
       { path: 'create-request', component: CreateRequest },
       { path: 'my-requests', component: MyRequests },
+      { path: 'request/:id', component: RequestDetails },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
@@ -94,6 +99,7 @@ export const routes: Routes = [
       { path: 'team', component: ManagerTeam },
       { path: 'create-request', component: CreateRequest },
       { path: 'my-requests', component: MyRequests },
+      { path: 'request/:id', component: RequestDetails },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { User, UserRequest } from '../models/user.model';
+import { PagedResult } from '../models/purchaserequest.model';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -10,6 +11,13 @@ export class UserService {
 
   getAll() {
     return this.http.get<User[]>(this.apiUrl);
+  }
+
+  // search + pagination (GET api/User/search)
+  search(search: string, page: number, pageSize: number) {
+    let params = new HttpParams().set('page', page).set('pageSize', pageSize);
+    if (search.trim()) params = params.set('search', search.trim());
+    return this.http.get<PagedResult<User>>(`${this.baseUrl}/search`, { params });
   }
 
   getById(id: number) {

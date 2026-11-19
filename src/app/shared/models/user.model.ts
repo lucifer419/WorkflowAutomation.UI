@@ -30,3 +30,10 @@ export interface UserRequest {
   roleId: number;
   managerId: number; // 0 = no manager (backend int hai, null nahi leta)
 }
+
+// GET api/Department/search item
+export interface DepartmentWithCount {
+  id : number;
+  name: string;
+  userCount: number;
+}

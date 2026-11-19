@@ -54,3 +54,9 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.error {
+  color: #991b1b;
+  font-size: 14px;
+  margin: 8px 0;
+}
