@@ -1,6 +1,9 @@
 
-<div class="requests-container">
-  <h2>Purchase Requests</h2>
+<div class="purchase-requests-page">
+  <div class="page-heading">
+    <h2>Purchase Requests</h2>
+    <p>View and track all purchase requests.</p>
+  </div>
 
   <div class="filters">
     <input type="text" placeholder="Search by name" [(ngModel)]="filter.name" (keyup.enter)="applyFilters()" />
@@ -17,6 +20,7 @@
     <button class="secondary" (click)="clearFilters()">Clear</button>
   </div>
 
+  <div class="table-container">
   <table>
     <thead>
       <tr>
@@ -53,6 +57,7 @@
       }
     </tbody>
   </table>
+  </div>
 
   <app-pagination [page]="page()" [totalPages]="totalPages()" [totalCount]="totalCount()" (pageChange)="goToPage($event)" />
 </div>

@@ -1,0 +1,60 @@
+<div class="card today-card">
+  <div class="left">
+    <div class="head">
+      @if (today(); as t) {
+        @if (lastSession(); as s) {
+          @if (t.isCheckedIn) {
+            <strong class="title">Checked in</strong>
+            <span class="pill active">Active · since {{ s.checkInTime | date: 'hh:mm a' }}</span>
+          } @else {
+            <strong class="title">Checked out</strong>
+            <span class="pill">Last out at {{ s.checkOutTime | date: 'hh:mm a' }}</span>
+          }
+        } @else {
+          <strong class="title">Not checked in</strong>
+          <span class="pill">Start your day</span>
+        }
+      }
+    </div>
+
+    <div class="week">
+      <div class="bars">
+        @for (d of days(); track d.key) {
+          <div class="bar-col" [class.today]="d.isToday">
+            <span class="bar" [style.height.px]="d.height"></span>
+            <span class="lbl">{{ d.label }}</span>
+          </div>
+        }
+      </div>
+      <div class="week-total">
+        <span>This week</span>
+        <strong>{{ weekTotal() }}</strong>
+      </div>
+    </div>
+
+    @if (error()) { <span class="error">{{ error() }}</span> }
+  </div>
+
+  <div class="right">
+    <div class="today-total">
+      <span class="small">Today</span>
+      <strong>{{ total() }}</strong>
+      <div class="progress"><i [style.width.%]="progress()"></i></div>
+      <span class="small">of 8h goal</span>
+    </div>
+
+    <button class="action" [class.out]="today()?.isCheckedIn" [disabled]="busy() || !today()" (click)="toggle()">
+      @if (today()?.isCheckedIn) {
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" />
+        </svg>
+        Check out
+      } @else {
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><path d="M10 17l5-5-5-5" /><path d="M15 12H3" />
+        </svg>
+        Check in
+      }
+    </button>
+  </div>
+</div>

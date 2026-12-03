@@ -16,8 +16,10 @@ export class PurchaseRequestService {
     return this.http.post<{id : number}>(this.apiUrl + '/create-request', request);
   }
   // search + filters + pagination (backend role ke hisab se khud filter karta hai)
-  search(filter: RequestFilter) {
+  // mine = true: sirf logged-in user ki apni banayi hui requests (My Requests page ke liye)
+  search(filter: RequestFilter, mine = false) {
     let params = new HttpParams().set('page', filter.page).set('pageSize', filter.pageSize);
+    if (mine) params = params.set('mine', true);
     if (filter.status) params = params.set('status', filter.status);
     if (filter.fromDate) params = params.set('fromDate', filter.fromDate);
     if (filter.toDate) params = params.set('toDate', filter.toDate);

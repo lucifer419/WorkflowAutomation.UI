@@ -34,7 +34,7 @@ export class MyRequests implements OnInit {
 
   load() {
     this.loading.set(true);
-    this.purchaseRequestService.search(this.filter).subscribe({
+    this.purchaseRequestService.search(this.filter, true).subscribe({
       next: (data) => {
         this.requests.set(data.items);
         this.page.set(data.page);

@@ -1,23 +1,33 @@
 <div class="user-layout">
   <aside class="sidebar">
-    <h2>FlowDesk</h2>
+    <div class="brand">
+      <span class="logo">F</span>
+      <h2>FlowDesk</h2>
+    </div>
     <p class="panel-label">MANAGER PANEL</p>
 
     <nav>
-      <a routerLink="/manager/dashboard" routerLinkActive="active">Dashboard</a>
-      <a routerLink="/manager/team" routerLinkActive="active">My Team</a>
-      <a routerLink="/manager/create-request" routerLinkActive="active">Create Request</a>
-      <a routerLink="/manager/my-requests" routerLinkActive="active">My Requests</a>
+      <a routerLink="/manager/dashboard" routerLinkActive="active"><app-icon name="dashboard" />Dashboard</a>
+      <a routerLink="/manager/team" routerLinkActive="active"><app-icon name="users" />My Team</a>
+      <a routerLink="/manager/create-request" routerLinkActive="active"><app-icon name="plus-circle" />New Request</a>
+      <a routerLink="/manager/my-requests" routerLinkActive="active"><app-icon name="list" />My Requests</a>
+      <a routerLink="/manager/leave-approvals" routerLinkActive="active"><app-icon name="check-circle" />Approvals</a>
+      <a routerLink="/manager/attendance" routerLinkActive="active"><app-icon name="clock" />Attendance</a>
+      <a routerLink="/manager/policies" routerLinkActive="active"><app-icon name="book" />Policies</a>
+      <a routerLink="/manager/policy-assistant" routerLinkActive="active"><app-icon name="chat" />AI Assistant</a>
+      <a routerLink="/manager/profile" routerLinkActive="active"><app-icon name="user" />Profile</a>
     </nav>
+
+    <div class="user-chip">
+      <span class="avatar">{{ initials() }}</span>
+      <div class="chip-text">
+        <strong>{{ me()?.fullName }}</strong>
+        <button class="logout-link" (click)="logout()">Logout</button>
+      </div>
+    </div>
   </aside>
 
   <main class="main-content">
-    <header class="topbar">
-      <h2>Manager Portal</h2>
-      <span>Manager</span>
-      <button class="logout-btn" (click)="logout()">Logout</button>
-    </header>
-
     <section class="page-content">
       <router-outlet></router-outlet>
     </section>

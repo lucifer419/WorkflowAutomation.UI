@@ -1,26 +1,42 @@
 <div class="dashboard-page">
-  <h1>Welcome Back!</h1>
-  <p class="subtitle">Here's a summary of your purchase requests.</p>
+  <div class="page-header">
+    <div>
+      <h1>{{ greeting() }}{{ firstName() ? ', ' + firstName() : '' }}</h1>
+      <p class="subtitle">{{ now | date: 'EEEE, dd MMM yyyy' }}</p>
+    </div>
+    <a routerLink="/user/create-request" class="new-btn"><app-icon name="plus" [size]="16" />New request</a>
+  </div>
+
+  <app-attendance-widget />
 
   <div class="stats-container">
-    <div class="stat-card">
-      <h3>Total Requests</h3>
-      <p>{{ total() }}</p>
+    <div class="stat-tile">
+      <span class="tile-icon blue"><app-icon name="file" [size]="22" /></span>
+      <div>
+        <h3>Total requests</h3>
+        <p>{{ total() }}</p>
+      </div>
     </div>
-    <div class="stat-card">
-      <h3>Active</h3>
-      <p>{{ active() }}</p>
+    <div class="stat-tile">
+      <span class="tile-icon green"><app-icon name="check-circle" [size]="22" /></span>
+      <div>
+        <h3>Active</h3>
+        <p>{{ active() }}</p>
+      </div>
     </div>
-    <div class="stat-card">
-      <h3>Inactive</h3>
-      <p>{{ inactive() }}</p>
+    <div class="stat-tile">
+      <span class="tile-icon red"><app-icon name="x-circle" [size]="22" /></span>
+      <div>
+        <h3>Inactive</h3>
+        <p>{{ inactive() }}</p>
+      </div>
     </div>
   </div>
 
   <div class="recent-section">
     <div class="section-header">
-      <h2>Recent Requests</h2>
-      <a routerLink="/user/create-request" class="new-btn">+ New Request</a>
+      <h2>Recent requests</h2>
+      <a routerLink="/user/my-requests" class="view-all">View all <app-icon name="arrow-right" [size]="14" /></a>
     </div>
 
     @if (recent().length === 0) {
@@ -29,20 +45,34 @@
       <table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Description</th>
+            <th>Request</th>
+            <th>Date</th>
             <th>Status</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
-          @for (request of recent(); track $index) {
+          @for (request of recent(); track request.id ?? $index) {
             <tr>
-              <td>{{ request.name }}</td>
-              <td>{{ request.description }}</td>
+              <td>
+                <div class="req-cell">
+                  <span class="req-icon"><app-icon name="file" [size]="18" /></span>
+                  <div>
+                    <strong>{{ request.name }}</strong>
+                    <span class="req-desc">{{ request.description }}</span>
+                  </div>
+                </div>
+              </td>
+              <td>{{ request.createdDate ? (request.createdDate | date: 'dd MMM yyyy') : '—' }}</td>
               <td>
                 <span class="status" [class.active]="request.isactive" [class.inactive]="!request.isactive">
                   {{ request.isactive ? 'Active' : 'Inactive' }}
                 </span>
+              </td>
+              <td>
+                @if (request.id) {
+                  <a class="row-link" [routerLink]="['../request', request.id]">View</a>
+                }
               </td>
             </tr>
           }

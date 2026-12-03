@@ -8,6 +8,21 @@ export interface LoginRequest {
   password: string;
 }
 
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+}
+
+export interface Me {
+  id: number;
+  fullName: string;
+  email: string;
+  role: string;
+  department: string;
+  managerName?: string | null;
+  profilePicture?: string | null;
+}
+
 export interface LoginResponse {
   token: string;
 }
@@ -23,6 +38,23 @@ export class Auth {
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`,  request
     ); 
+  }
+
+  // logged-in user ka profile token se (GET api/Auth/me)
+  me() {
+    return this.http.get<Me>(`${this.apiUrl}/me`);
+  }
+
+  // profile picture upload (POST api/Auth/profile-picture, multipart field "file")
+  uploadProfilePicture(file: File) {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<{ profilePicture: string }>(`${this.apiUrl}/profile-picture`, form);
+  }
+
+  // logged-in user ka password change (POST api/Auth/change-password)
+  changePassword(request: ChangePasswordRequest) {
+    return this.http.post(`${this.apiUrl}/change-password`, request);
   }
 
   // JWT ka payload (middle part) decode karke role nikalta hai

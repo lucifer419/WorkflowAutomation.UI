@@ -3,10 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/auth';
 import { PurchaseRequestService } from '../../../shared/services/purchaserequest';
 import { PurchaseRequestModel } from '../../../shared/models/purchaserequest.model';
+import { AttendanceWidget } from '../../../shared/components/attendance-widget/attendance-widget';
 
 @Component({
   selector: 'app-manager-dashboard',
-  imports: [FormsModule],
+  imports: [FormsModule, AttendanceWidget],
   templateUrl: './manager-dashboard.html',
   styleUrls: ['../../user/user-dashboard/user-dashboard.css', './manager-dashboard.css'],
 })

@@ -1,23 +1,32 @@
 
 <div class="user-layout">
   <aside class="sidebar">
-    <h2>FlowDesk</h2>
+    <div class="brand">
+      <span class="logo">F</span>
+      <h2>FlowDesk</h2>
+    </div>
     <p class="panel-label">USER PANEL</p>
 
     <nav>
-      <a routerLink="/user/dashboard" routerLinkActive="active">Dashboard</a>
-      <a routerLink="/user/create-request" routerLinkActive="active">Create Request</a>
-      <a routerLink="/user/my-requests" routerLinkActive="active">My Requests</a>
+      <a routerLink="/user/dashboard" routerLinkActive="active"><app-icon name="dashboard" />Dashboard</a>
+      <a routerLink="/user/create-request" routerLinkActive="active"><app-icon name="plus-circle" />New Request</a>
+      <a routerLink="/user/my-requests" routerLinkActive="active"><app-icon name="list" />My Requests</a>
+      <a routerLink="/user/attendance" routerLinkActive="active"><app-icon name="clock" />Attendance</a>
+      <a routerLink="/user/policies" routerLinkActive="active"><app-icon name="book" />Policies</a>
+      <a routerLink="/user/policy-assistant" routerLinkActive="active"><app-icon name="chat" />AI Assistant</a>
+      <a routerLink="/user/profile" routerLinkActive="active"><app-icon name="user" />Profile</a>
     </nav>
+
+    <div class="user-chip">
+      <span class="avatar">{{ initials() }}</span>
+      <div class="chip-text">
+        <strong>{{ me()?.fullName }}</strong>
+        <button class="logout-link" (click)="logout()">Logout</button>
+      </div>
+    </div>
   </aside>
 
   <main class="main-content">
-    <header class="topbar">
-      <h2>User Portal</h2>
-      <span>User</span>
-      <button class="logout-btn" (click)="logout()">Logout</button>
-    </header>
-
     <section class="page-content">
       <router-outlet></router-outlet>
     </section>
