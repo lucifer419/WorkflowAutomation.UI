@@ -36,11 +36,18 @@ import { Layout } from './features/admin/layout/layout';
 
 import { UserLayout } from './features/user/user-layout/user-layout';
 import { UserDashboard } from './features/user/user-dashboard/user-dashboard';
-import { CreateRequest } from './features/user/create-request/create-request';
-import { MyRequests } from './features/user/my-requests/my-requests';
 import { ManagerLayout } from './features/manager/manager-layout/manager-layout';
 import { ManagerDashboard } from './features/manager/manager-dashboard/manager-dashboard';
 import { ManagerTeam } from './features/manager/manager-team/manager-team';
+import { AuditLog } from './features/admin/audit-log/audit-log';
+import { RequestDetails } from './features/request-details/request-details';
+import { Profile } from './features/profile/profile';
+import { Attendance } from './features/attendance/attendance';
+import { Policies } from './features/policy/policies/policies';
+import { PolicyAssistant } from './features/policy/policy-assistant/policy-assistant';
+import { NewRequest } from './features/requests/new-request/new-request';
+import { RequestsHub } from './features/requests/requests-hub/requests-hub';
+import { LeaveApprovals } from './features/leave/leave-approvals/leave-approvals';
 import { roleGuard } from './core/guards/role-guard';
 
 export const routes: Routes = [
@@ -65,6 +72,11 @@ export const routes: Routes = [
       { path: 'users', component: Users },
       { path: 'departments', component: Departments },
       { path: 'purchaserequest', component: Purchaserequest },
+      { path: 'audit-log', component: AuditLog },
+      { path: 'leave-approvals', component: LeaveApprovals },
+      { path: 'policies', component: Policies },
+      { path: 'policy-assistant', component: PolicyAssistant },
+      { path: 'request/:id', component: RequestDetails },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
@@ -77,8 +89,14 @@ export const routes: Routes = [
     data: { denyRoles: ['Admin', 'Manager'] },
     children: [
       { path: 'dashboard', component: UserDashboard },
-      { path: 'create-request', component: CreateRequest },
-      { path: 'my-requests', component: MyRequests },
+      // Purchase | Leave tabs (?type=leave)
+      { path: 'create-request', component: NewRequest },
+      { path: 'my-requests', component: RequestsHub },
+      { path: 'profile', component: Profile },
+      { path: 'attendance', component: Attendance },
+      { path: 'policies', component: Policies },
+      { path: 'policy-assistant', component: PolicyAssistant },
+      { path: 'request/:id', component: RequestDetails },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
@@ -92,8 +110,15 @@ export const routes: Routes = [
     children: [
       { path: 'dashboard', component: ManagerDashboard },
       { path: 'team', component: ManagerTeam },
-      { path: 'create-request', component: CreateRequest },
-      { path: 'my-requests', component: MyRequests },
+      { path: 'leave-approvals', component: LeaveApprovals },
+      // Purchase | Leave tabs (?type=leave)
+      { path: 'create-request', component: NewRequest },
+      { path: 'my-requests', component: RequestsHub },
+      { path: 'profile', component: Profile },
+      { path: 'attendance', component: Attendance },
+      { path: 'policies', component: Policies },
+      { path: 'policy-assistant', component: PolicyAssistant },
+      { path: 'request/:id', component: RequestDetails },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

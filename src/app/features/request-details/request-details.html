@@ -1,0 +1,21 @@
+<div class="details-page">
+  <button class="back-btn" (click)="back()">← Back</button>
+  <h2>Request Details</h2>
+
+  @if (error()) {
+    <p class="message error">{{ error() }}</p>
+  } @else if (request(); as r) {
+    <div class="card">
+      <div class="row"><span>Name</span><strong>{{ r.name }}</strong></div>
+      <div class="row"><span>Description</span><strong>{{ r.description }}</strong></div>
+      <div class="row"><span>Status</span><strong>{{ r.status }}</strong></div>
+      <div class="row"><span>Created By</span><strong>{{ r.createdByName }}</strong></div>
+      <div class="row"><span>Created Date</span><strong>{{ r.createdDate | date: 'medium' }}</strong></div>
+      <div class="row"><span>Action By</span><strong>{{ r.actionByName || '-' }}</strong></div>
+      <div class="row"><span>Action Date</span><strong>{{ r.actionDate ? (r.actionDate | date: 'medium') : '-' }}</strong></div>
+      <div class="row"><span>Remarks</span><strong>{{ r.remarks || '-' }}</strong></div>
+    </div>
+  } @else {
+    <p class="message">Loading...</p>
+  }
+</div>

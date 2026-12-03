@@ -1,0 +1,57 @@
+<div class="request-page">
+  <div class="page-heading">
+    <div>
+      <h2>Apply Leave</h2>
+      <p>Fill in the details to submit a leave request.</p>
+    </div>
+  </div>
+
+  <app-leave-balance />
+
+  <div class="form-card">
+    <form #leaveForm="ngForm" (ngSubmit)="submit()">
+      <div class="form-section">
+        <h3>Leave Details</h3>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="leaveType">Leave Type <span>*</span></label>
+            <select id="leaveType" name="leaveType" [(ngModel)]="form.leaveType" required>
+              @for (t of leaveTypes; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Days</label>
+            <input type="text" [value]="formDays()" disabled />
+          </div>
+          <div class="form-group">
+            <label for="fromDate">From Date <span>*</span></label>
+            <input id="fromDate" type="date" name="fromDate" [(ngModel)]="form.fromDate" required />
+          </div>
+          <div class="form-group">
+            <label for="toDate">To Date <span>*</span></label>
+            <input id="toDate" type="date" name="toDate" [(ngModel)]="form.toDate" [min]="form.fromDate" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reason">Reason <span>*</span></label>
+          <textarea id="reason" name="reason" [(ngModel)]="form.reason" rows="4" maxlength="1000"
+            placeholder="Reason for leave" required></textarea>
+        </div>
+
+        @if (formError()) {
+          <p class="form-error">{{ formError() }}</p>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="leaveForm.invalid || !form.reason.trim() || saving()">
+          {{ saving() ? 'Submitting...' : 'Apply Leave' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

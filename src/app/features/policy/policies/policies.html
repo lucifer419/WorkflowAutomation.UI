@@ -1,0 +1,81 @@
+<div class="policy-page">
+  <div class="page-heading">
+    <div>
+      <h2>Policies</h2>
+      <p>Company policy documents</p>
+    </div>
+
+    <!-- upload aur replace dono isi hidden file picker ko use karte hain -->
+    <input #fileInput type="file" accept=".pdf" hidden (change)="onFileSelected(fileInput)" />
+
+    @if (isAdmin()) {
+      <button class="primary" [disabled]="busy() !== null" (click)="pickFile(fileInput, null)">
+        @if (busy() === 'upload') { <span class="spinner"></span> Uploading… } @else { Upload Policy }
+      </button>
+    }
+  </div>
+
+  <div class="card">
+    <div class="filters">
+      <input
+        type="text"
+        placeholder="Search policies…"
+        [(ngModel)]="search"
+        (ngModelChange)="onSearch($event)"
+      />
+    </div>
+
+    @if (error()) {
+      <p class="message error">{{ error() }}</p>
+    }
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Pages</th>
+            <th>Uploaded By</th>
+            <th>Uploaded At</th>
+            <th>Indexed At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of policies(); track p.id) {
+            <tr>
+              <td>{{ p.title }}</td>
+              <td>{{ p.pageCount }}</td>
+              <td>{{ p.uploadedByName ?? '-' }}</td>
+              <!-- backend UTC (Z) bhejta hai, IST (+0530) mein dikhate hain -->
+              <td>{{ p.uploadedAt | date: 'medium' : '+0530' }}</td>
+              <td>{{ p.indexedAt ? (p.indexedAt | date: 'medium' : '+0530') : '-' }}</td>
+              <td class="actions">
+                <button class="link" (click)="view(p)">View</button>
+                <button class="link" (click)="download(p)">Download</button>
+
+                @if (isAdmin()) {
+                  @if (busy() === p.id) {
+                    <span class="working"><span class="spinner dark"></span> Working…</span>
+                  } @else {
+                    <button class="link" [disabled]="busy() !== null" (click)="pickFile(fileInput, p)">Replace</button>
+                    <button class="link" [disabled]="busy() !== null" (click)="reindex(p)">Re-index</button>
+                    <button class="link danger" [disabled]="busy() !== null" (click)="delete(p)">Delete</button>
+                  }
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6">No policies found.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-pagination [page]="page()" [totalPages]="totalPages()" [totalCount]="totalCount()" (pageChange)="load($event)" />
+  </div>
+
+  @if (toast(); as t) {
+    <div class="toast" [class.error]="t.type === 'error'">{{ t.text }}</div>
+  }
+</div>

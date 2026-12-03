@@ -1,0 +1,79 @@
+<div class="assistant-page">
+  <!-- left: chat history -->
+  <aside class="history">
+    <button class="new-chat" (click)="newChat()" [disabled]="sending()">+ New Chat</button>
+
+    <div class="chat-list" #chatList (scroll)="onChatsScroll(chatList)">
+      @for (chat of chats(); track chat.id) {
+        <div class="chat-item" [class.active]="chat.id === chatId()" (click)="openChat(chat)">
+          <div class="chat-text">
+            <span class="chat-title">{{ chat.title }}</span>
+            <span class="chat-date">{{ chat.updatedAt | date: 'MMM d, h:mm a' : '+0530' }}</span>
+          </div>
+          <button class="delete-chat" title="Delete chat" (click)="deleteChat(chat, $event)">×</button>
+        </div>
+      } @empty {
+        @if (!loadingChats()) {
+          <p class="empty">No chats yet.</p>
+        }
+      }
+      @if (loadingChats()) {
+        <p class="empty">Loading…</p>
+      }
+    </div>
+  </aside>
+
+  <!-- right: chat window -->
+  <section class="chat-window">
+    <div class="messages" #messagesBox>
+      @if (loadingChat()) {
+        <p class="placeholder">Loading chat…</p>
+      } @else if (messages().length === 0) {
+        <div class="placeholder">
+          <h3>AI Assistant</h3>
+        </div>
+      }
+
+      @for (m of messages(); track $index) {
+        <div class="message" [class.user]="m.role === 'user'" [class.assistant]="m.role === 'assistant'">
+          @if (m.role === 'assistant') {
+            <div class="bubble markdown" [innerHTML]="m.content | markdown"></div>
+            @if (m.sources.length) {
+              <div class="sources">
+                @for (s of m.sources; track $index) {
+                  <button class="chip" (click)="openSource(s)">{{ s.title }} – p. {{ s.page }}</button>
+                }
+              </div>
+            }
+          } @else {
+            <div class="bubble">{{ m.content }}</div>
+          }
+        </div>
+      }
+
+      @if (sending()) {
+        <div class="message assistant">
+          <div class="bubble typing">typing<span>.</span><span>.</span><span>.</span></div>
+        </div>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <div class="composer">
+      <textarea
+        rows="2"
+        placeholder="Ask a question… (Enter to send, Shift+Enter for new line)"
+        [maxlength]="maxLength"
+        [(ngModel)]="question"
+        (keydown)="onKeydown($event)"
+      ></textarea>
+      <div class="composer-side">
+        <span class="counter">{{ question.length }}/{{ maxLength }}</span>
+        <button class="send" [disabled]="!canSend()" (click)="send()">Send</button>
+      </div>
+    </div>
+  </section>
+</div>

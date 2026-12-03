@@ -1,0 +1,36 @@
+/* New Request + My Requests hub ke Purchase | Leave tabs */
+:host {
+  display: block;
+}
+
+/* page content jitni chaudai, tabs left mein */
+.tab-bar {
+  max-width: 1000px;
+  margin: 0 auto 20px;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.tabs button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #475569;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: white;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}

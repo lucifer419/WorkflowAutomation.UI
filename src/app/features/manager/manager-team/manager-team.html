@@ -19,6 +19,9 @@
             <th>Email</th>
             <th>Department</th>
             <th>Role</th>
+            <th>Today</th>
+            <th>Check In</th>
+            <th>Check Out</th>
           </tr>
         </thead>
         <tbody>
@@ -28,6 +31,13 @@
               <td>{{ u.email }}</td>
               <td>{{ u.department.name }}</td>
               <td>{{ u.role.name }}</td>
+              <td>
+                <span class="att" [class]="'att ' + status(u.id)">
+                  {{ status(u.id) === 'present' ? 'Present' : status(u.id) === 'out' ? 'Checked Out' : 'Absent' }}
+                </span>
+              </td>
+              <td>{{ u.id && attendance()[u.id]?.checkInTime ? (attendance()[u.id].checkInTime | date: 'hh:mm a') : '—' }}</td>
+              <td>{{ u.id && attendance()[u.id]?.checkOutTime ? (attendance()[u.id].checkOutTime | date: 'hh:mm a') : '—' }}</td>
             </tr>
           }
         </tbody>

@@ -58,6 +58,12 @@
     </form>
   }
 
+  <div class="search-bar">
+    <input type="text" placeholder="Search users" [(ngModel)]="searchText" (keyup.enter)="applySearch()" />
+    <button class="btn primary" (click)="applySearch()">Search</button>
+    <button class="btn" (click)="clearSearch()">Clear</button>
+  </div>
+
   <table>
     <tr>
       <th>First Name</th>
@@ -68,7 +74,7 @@
       <th>Actions</th>
     </tr>
 
-    @for (u of users(); track u.email) {
+    @for (u of pagedUsers(); track u.email) {
       <tr>
         <td>{{ u.firstName }}</td>
         <td>{{ u.lastName }}</td>
@@ -82,4 +88,6 @@
       </tr>
     }
   </table>
+
+  <app-pagination [page]="page()" [totalPages]="totalPages()" [totalCount]="totalCount()" (pageChange)="goToPage($event)" />
 </div>

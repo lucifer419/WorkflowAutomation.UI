@@ -8,6 +8,7 @@ import { User, UserRequest, Department, Role } from '../../../shared/models/user
 import { FormsModule } from '@angular/forms';
 import { DepartmentService } from '../../../shared/services/department';
 import { RoleService } from '../../../shared/services/role';
+import { Pagination } from '../../../shared/components/pagination/pagination';
 //CommonModule Angular ka built-in module hai jo basic directives aur pipes deta hai, jo templates (HTML) mein roz use hote hain.
 
 //Directives: *ngIf, *ngFor, ngClass, ngStyle, ngSwitch
@@ -15,7 +16,7 @@ import { RoleService } from '../../../shared/services/role';
 
 @Component({
   selector: 'app-users',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Pagination],
   templateUrl: './users.html',
   styleUrl: './users.css',
 })
@@ -30,6 +31,12 @@ export class Users implements OnInit {
   private departmentService = inject(DepartmentService);
   private roleService = inject(RoleService);
   users = signal<User[]>([]);
+  pagedUsers = signal<User[]>([]);
+  searchText = '';
+  page = signal(1);
+  pageSize = 10;
+  totalPages = signal(0);
+  totalCount = signal(0);
   departments = signal<Department[]>([]);
   roles = signal<Role[]>([]);
 
@@ -44,10 +51,37 @@ export class Users implements OnInit {
     this.roleService.getAll().subscribe(r => this.roles.set(r));
   }
 
+  // users = poori list (manager dropdown ke liye), pagedUsers = table ka current page
   loadUsers() {
     this.userService.getAll().subscribe(data => {
       this.users.set(data);
     });
+    this.searchUsers();
+  }
+
+  searchUsers() {
+    this.userService.search(this.searchText, this.page(), this.pageSize).subscribe(data => {
+      this.pagedUsers.set(data.items);
+      this.page.set(data.page);
+      this.totalPages.set(data.totalPages);
+      this.totalCount.set(data.totalCount);
+    });
+  }
+
+  // naya search hamesha page 1 se
+  applySearch() {
+    this.page.set(1);
+    this.searchUsers();
+  }
+
+  clearSearch() {
+    this.searchText = '';
+    this.applySearch();
+  }
+
+  goToPage(page: number) {
+    this.page.set(page);
+    this.searchUsers();
   }
 
   emptyForm(): UserRequest {

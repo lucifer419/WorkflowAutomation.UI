@@ -1,0 +1,55 @@
+<div class="attendance-page">
+  <div class="page-heading">
+    <h2>Attendance</h2>
+    <p>Mark your daily check-in and check-out.</p>
+  </div>
+
+  <app-attendance-widget (changed)="loadHistory(1)" />
+
+  <div class="card">
+    <div class="history-header">
+      <h3>My Attendance History</h3>
+      <div class="history-filters">
+        <input type="date" [ngModel]="selectedDay()" (ngModelChange)="onDayChange($event)" title="Select date" />
+        <label class="month-toggle">
+          <input type="checkbox" [ngModel]="wholeMonth()" (ngModelChange)="wholeMonth.set($event)" />
+          Whole month
+        </label>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div><span>Days Present</span><strong>{{ daysPresent() }}</strong></div>
+      <div><span>Total Hours</span><strong>{{ totalHours() }}</strong></div>
+    </div>
+
+    @if (error()) { <p class="error">{{ error() }}</p> }
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of visible(); track r.id) {
+            <tr>
+              <td>{{ r.workDate | date: 'dd MMM yyyy' }}</td>
+              <td>{{ r.checkInTime | date: 'hh:mm a' }}</td>
+              <td>{{ r.checkOutTime ? (r.checkOutTime | date: 'hh:mm a') : '—' }}</td>
+              <td>{{ duration(r) }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4">No attendance records found.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-pagination [page]="page()" [totalPages]="totalPages()" [totalCount]="totalCount()" (pageChange)="loadHistory($event)" />
+  </div>
+</div>

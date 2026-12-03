@@ -1,0 +1,46 @@
+<div class="audit-container">
+  <h2>Audit Log</h2>
+
+  <div class="filters">
+    <select [(ngModel)]="entityType">
+      <option value="">All Entities</option>
+      <option value="PurchaseRequest">PurchaseRequest</option>
+      <option value="User">User</option>
+    </select>
+    <input type="number" placeholder="Entity Id" [(ngModel)]="entityId" />
+    <input type="number" placeholder="Actor User Id" [(ngModel)]="actorUserId" />
+    <button (click)="load(1)">Search</button>
+    <button class="secondary" (click)="clearFilters()">Clear</button>
+  </div>
+
+  @if (error()) {
+    <p class="message error">{{ error() }}</p>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Action</th>
+        <th>Actor</th>
+        <th>Entity</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (log of logs(); track log.id) {
+        <tr>
+          <td>{{ log.createdAt | date: 'medium' }}</td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.actorUserId ?? '-' }}</td>
+          <td>{{ log.entityType }} {{ log.entityId }}</td>
+          <td>{{ log.details }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">No logs found.</td></tr>
+      }
+    </tbody>
+  </table>
+
+  <app-pagination [page]="page()" [totalPages]="totalPages()" [totalCount]="totalCount()" (pageChange)="load($event)" />
+</div>
